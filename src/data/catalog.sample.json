@@ -1,0 +1,366 @@
+{
+ "_aviso": "DADOS DE EXEMPLO, valores aproximados. Substitua por uma fonte oficial antes de usar de verdade.",
+ "versions": [
+  {
+   "id": "chevrolet-onix-1.0-lt-mt",
+   "brand": "Chevrolet",
+   "model": "Onix",
+   "version": "1.0 LT",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 aspirado",
+    "displacementCc": 999,
+    "powerCv": 82,
+    "torqueKgfm": 10.6,
+    "transmission": "manual",
+    "gears": 6,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "chevrolet-onix-1.0t-premier-at",
+   "brand": "Chevrolet",
+   "model": "Onix",
+   "version": "1.0 Turbo Premier",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 Turbo",
+    "displacementCc": 999,
+    "powerCv": 116,
+    "torqueKgfm": 16.8,
+    "transmission": "automatico",
+    "gears": 6,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "hyundai-hb20-1.0-comfort-mt",
+   "brand": "Hyundai",
+   "model": "HB20",
+   "version": "1.0 Comfort",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 aspirado",
+    "displacementCc": 998,
+    "powerCv": 80,
+    "torqueKgfm": 10.2,
+    "transmission": "manual",
+    "gears": 5,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "hyundai-hb20-1.0t-platinum-at",
+   "brand": "Hyundai",
+   "model": "HB20",
+   "version": "1.0 TGDI Platinum",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 Turbo",
+    "displacementCc": 998,
+    "powerCv": 120,
+    "torqueKgfm": 17.5,
+    "transmission": "automatico",
+    "gears": 6,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "vw-polo-1.0-mpi-mt",
+   "brand": "Volkswagen",
+   "model": "Polo",
+   "version": "1.0 MPI",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 aspirado",
+    "displacementCc": 999,
+    "powerCv": 84,
+    "torqueKgfm": 10.3,
+    "transmission": "manual",
+    "gears": 5,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "vw-polo-1.0-tsi-highline-at",
+   "brand": "Volkswagen",
+   "model": "Polo",
+   "version": "1.0 200 TSI Highline",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 Turbo",
+    "displacementCc": 999,
+    "powerCv": 128,
+    "torqueKgfm": 20.4,
+    "transmission": "automatico",
+    "gears": 6,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "fiat-argo-1.0-drive-mt",
+   "brand": "Fiat",
+   "model": "Argo",
+   "version": "1.0 Drive",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 aspirado",
+    "displacementCc": 999,
+    "powerCv": 77,
+    "torqueKgfm": 10.9,
+    "transmission": "manual",
+    "gears": 5,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "fiat-argo-1.3-drive-cvt",
+   "brand": "Fiat",
+   "model": "Argo",
+   "version": "1.3 Drive CVT",
+   "yearFrom": 2021,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.3 aspirado",
+    "displacementCc": 1332,
+    "powerCv": 107,
+    "torqueKgfm": 13.7,
+    "transmission": "cvt",
+    "gears": 7,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "toyota-corolla-2.0-xei-cvt",
+   "brand": "Toyota",
+   "model": "Corolla",
+   "version": "2.0 XEi",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "2.0 aspirado",
+    "displacementCc": 1987,
+    "powerCv": 177,
+    "torqueKgfm": 21.4,
+    "transmission": "cvt",
+    "gears": 10,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "sedan"
+   }
+  },
+  {
+   "id": "jeep-renegade-1.3t-longitude-at",
+   "brand": "Jeep",
+   "model": "Renegade",
+   "version": "1.3 T270 Longitude",
+   "yearFrom": 2022,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.3 Turbo",
+    "displacementCc": 1332,
+    "powerCv": 185,
+    "torqueKgfm": 27.5,
+    "transmission": "automatico",
+    "gears": 6,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "suv"
+   }
+  },
+  {
+   "id": "renault-kwid-1.0-zen-mt",
+   "brand": "Renault",
+   "model": "Kwid",
+   "version": "1.0 Zen",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 aspirado",
+    "displacementCc": 999,
+    "powerCv": 71,
+    "torqueKgfm": 10.0,
+    "transmission": "manual",
+    "gears": 5,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "renault-duster-1.6-cvt",
+   "brand": "Renault",
+   "model": "Duster",
+   "version": "1.6 Intense CVT",
+   "yearFrom": 2021,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.6 aspirado",
+    "displacementCc": 1598,
+    "powerCv": 120,
+    "torqueKgfm": 16.2,
+    "transmission": "cvt",
+    "gears": 6,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "suv"
+   }
+  },
+  {
+   "id": "fiat-mobi-1.0-like-mt",
+   "brand": "Fiat",
+   "model": "Mobi",
+   "version": "1.0 Like",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 aspirado",
+    "displacementCc": 999,
+    "powerCv": 75,
+    "torqueKgfm": 9.9,
+    "transmission": "manual",
+    "gears": 5,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "vw-tcross-1.0-tsi-at",
+   "brand": "Volkswagen",
+   "model": "T-Cross",
+   "version": "200 TSI",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "1.0 Turbo",
+    "displacementCc": 999,
+    "powerCv": 128,
+    "torqueKgfm": 20.4,
+    "transmission": "automatico",
+    "gears": 6,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "suv"
+   }
+  },
+  {
+   "id": "fiat-toro-2.0-diesel-at",
+   "brand": "Fiat",
+   "model": "Toro",
+   "version": "2.0 Diesel Volcano 4x4",
+   "yearFrom": 2020,
+   "yearTo": 2024,
+   "spec": {
+    "engine": "2.0 Turbodiesel",
+    "displacementCc": 1956,
+    "powerCv": 170,
+    "torqueKgfm": 35.7,
+    "transmission": "automatico",
+    "gears": 9,
+    "fuel": "diesel",
+    "doors": 4,
+    "bodyType": "picape"
+   }
+  },
+  {
+   "id": "vw-fusca-1.6-93",
+   "brand": "Volkswagen",
+   "model": "Fusca",
+   "version": "1.6 (série 1993–96)",
+   "yearFrom": 1993,
+   "yearTo": 1996,
+   "spec": {
+    "engine": "1.6 boxer",
+    "displacementCc": 1584,
+    "powerCv": 58,
+    "torqueKgfm": 12.0,
+    "transmission": "manual",
+    "gears": 4,
+    "fuel": "gasolina",
+    "doors": 2,
+    "bodyType": "sedan"
+   }
+  },
+  {
+   "id": "chevrolet-corsa-1.0-wind",
+   "brand": "Chevrolet",
+   "model": "Corsa",
+   "version": "1.0 Wind",
+   "yearFrom": 1994,
+   "yearTo": 2002,
+   "spec": {
+    "engine": "1.0 aspirado",
+    "displacementCc": 999,
+    "powerCv": 60,
+    "torqueKgfm": 8.2,
+    "transmission": "manual",
+    "gears": 5,
+    "fuel": "gasolina",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "fiat-uno-mille-fire",
+   "brand": "Fiat",
+   "model": "Uno",
+   "version": "Mille Fire Economy 1.0",
+   "yearFrom": 2004,
+   "yearTo": 2013,
+   "spec": {
+    "engine": "1.0 Fire",
+    "displacementCc": 999,
+    "powerCv": 66,
+    "torqueKgfm": 9.0,
+    "transmission": "manual",
+    "gears": 5,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "hatch"
+   }
+  },
+  {
+   "id": "honda-civic-1.8-lxs-at",
+   "brand": "Honda",
+   "model": "Civic",
+   "version": "1.8 LXS",
+   "yearFrom": 2007,
+   "yearTo": 2011,
+   "spec": {
+    "engine": "1.8 aspirado",
+    "displacementCc": 1799,
+    "powerCv": 140,
+    "torqueKgfm": 17.7,
+    "transmission": "automatico",
+    "gears": 5,
+    "fuel": "flex",
+    "doors": 4,
+    "bodyType": "sedan"
+   }
+  }
+ ]
+}
