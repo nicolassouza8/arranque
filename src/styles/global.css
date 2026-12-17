@@ -216,11 +216,19 @@ textarea { width: 100%; resize: vertical; }
 @media (max-width: 860px) {
   .results, .listing__top { grid-template-columns: 1fr; }
   .filters-toggle { display: inline-flex; }
-  .filters { display: none; position: fixed; inset: 0; top: 0; z-index: 50; border-radius: 0; max-height: none; border: 0; }
+  /* align-self: stretch é necessário: dentro do grid, 'start' faria o painel fixo crescer até o tamanho do conteúdo */
+  .filters { display: none; position: fixed; inset: 0; top: 0; z-index: 50; border-radius: 0; max-height: none; height: 100dvh; align-self: stretch; border: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .filters--open { display: block; }
   .filters__close { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; font-size: 28px; cursor: pointer; }
   .filters__foot { display: block; position: sticky; bottom: 0; background: #fff; padding: 12px 18px; border-top: 1px solid var(--line); }
   .sort span { display: none; }
+  /* cabeçalho no celular: o logo já leva pra home */
+  .nav a:not(.btn) { display: none; }
+  .nav .btn { white-space: nowrap; }
+  .logo__name { font-size: 22px; }
+  /* barra Filtros/Ordenar acompanha a rolagem no celular */
+  .results__bar { position: sticky; top: 64px; z-index: 20; background: var(--bg); margin: 0 -20px 10px; padding: 10px 20px; box-shadow: 0 6px 12px -10px rgba(23, 21, 28, .35); }
+  .results__count { font-size: 14px; }
   .hero h1 { font-size: 25px; }
 }
 
@@ -270,3 +278,20 @@ textarea { width: 100%; resize: vertical; }
 .lightbox__close:hover { background: rgba(255, 255, 255, .22); }
 .card__photos { position: absolute; left: 8px; bottom: 8px; background: rgba(23, 21, 28, .75); color: #fff; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { .gallery__thumbs button { transition: none; } }
+
+/* carrossel de fotos no card */
+.cphotos { position: relative; }
+.cphotos__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.cphotos__track::-webkit-scrollbar { display: none; }
+.cphotos__track > img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.cphotos__nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .94); box-shadow: 0 2px 6px rgba(0, 0, 0, .22); display: grid; place-items: center; cursor: pointer; opacity: 0; transition: opacity .15s; z-index: 2; }
+.cphotos__nav svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.cphotos__nav--prev { left: 8px; }
+.cphotos__nav--next { right: 8px; }
+.card:hover .cphotos__nav, .cphotos__nav:focus-visible { opacity: 1; }
+.cphotos__dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
+.cphotos__dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .6); box-shadow: 0 0 2px rgba(0, 0, 0, .4); transition: width .15s; }
+.cphotos__dots span.on { width: 16px; border-radius: 3px; background: #fff; }
+/* no celular a troca é por gesto: setas escondidas */
+@media (hover: none) { .cphotos__nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cphotos__nav, .cphotos__dots span { transition: none; } }

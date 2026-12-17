@@ -27,6 +27,19 @@ export function HomePage() {
 
   useEffect(() => setText(filters.text ?? ''), [filters.text]);
 
+  // Com o painel de filtros aberto no celular, a página de trás fica travada
+  // (inclusive no iOS) e volta exatamente pro mesmo ponto ao fechar.
+  useEffect(() => {
+    if (!panelOpen) return;
+    const y = window.scrollY;
+    const st = document.body.style;
+    Object.assign(st, { position: 'fixed', top: `-${y}px`, left: '0', right: '0', width: '100%' });
+    return () => {
+      Object.assign(st, { position: '', top: '', left: '', right: '', width: '' });
+      window.scrollTo(0, y);
+    };
+  }, [panelOpen]);
+
   useEffect(() => {
     listingRepository.search(filters).then(setResult);
   }, [filters]);

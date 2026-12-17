@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Listing } from '../domain/types';
 import { formatKm, formatPrice } from '../lib/format';
 import { SpecCheckBadge, TransmissionBadge } from './Badges';
-import { CarPhoto } from './CarPhoto';
+import { CardPhotos } from './CardPhotos';
 
 interface Props {
   listing: Listing;
@@ -67,7 +67,7 @@ export function ListingCard({ listing: l, onHideModel, onHideBrand }: Props) {
   return (
     <Link to={`/anuncio/${l.id}`} className="card">
       <div className="card__media">
-        <CarPhoto src={l.photos[0]} alt={`${l.brand} ${l.model}`} className="card__photo" />
+        <CardPhotos photos={l.photos} alt={`${l.brand} ${l.model}`} />
         {l.photos.length > 1 && <span className="card__photos">{l.photos.length} fotos</span>}
         {onHideModel && onHideBrand && <HideMenu listing={l} onHideModel={onHideModel} onHideBrand={onHideBrand} />}
       </div>
