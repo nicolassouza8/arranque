@@ -2,6 +2,7 @@ import catalog from './catalog.sample.json';
 import type { CatalogVersion, Listing, TechSpec } from '../domain/types';
 import { checkSpec } from '../services/specs/specCheck';
 import { buildTransmissionCheck } from '../services/transmission/transmissionCheck';
+import { mockPhotos } from './mockPhotos';
 
 const versions = catalog.versions as CatalogVersion[];
 const byId = (id: string) => versions.find((v) => v.id === id)!;
@@ -38,7 +39,8 @@ function makeSeed(s: SeedInput): Listing {
     city: s.city,
     state: s.state,
     description: s.description,
-    photos: [],
+    // fotos ilustrativas; o interior mostra o câmbio REAL da versão (útil pra testar divergências)
+    photos: mockPhotos(s.color, declaredSpec.bodyType, ref.spec.transmission),
     declaredSpec,
     specCheck: checkSpec(declaredSpec, ref, s.year),
     transmissionCheck: buildTransmissionCheck(

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { SpecCheckBadge, TransmissionBadge } from '../components/Badges';
-import { CarPhoto } from '../components/CarPhoto';
+import { Gallery } from '../components/Gallery';
 import { formatSpecValue, SPEC_FIELD_LABEL, TRANSMISSION_LABEL } from '../domain/labels';
 import type { Listing, TechSpec } from '../domain/types';
 import { formatKm, formatPercent, formatPrice } from '../lib/format';
@@ -14,13 +14,11 @@ export function ListingPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [listing, setListing] = useState<Listing | null | undefined>(undefined);
-  const [photo, setPhoto] = useState(0);
   const [interest, setInterest] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   useEffect(() => {
     // trocar de anúncio zera o estado da página anterior
-    setPhoto(0);
     setInterest(false);
     setConfirmDelete(false);
     listingRepository.get(id!).then((l) => setListing(l ?? null));
@@ -45,18 +43,7 @@ export function ListingPage() {
         ← Voltar
       </Link>
       <div className="listing__top">
-        <div className="gallery">
-          <CarPhoto src={l.photos[photo]} alt={`${l.brand} ${l.model}`} className="gallery__main" />
-          {l.photos.length > 1 && (
-            <div className="gallery__thumbs">
-              {l.photos.map((p, i) => (
-                <button key={i} className={i === photo ? 'active' : ''} onClick={() => setPhoto(i)} aria-label={`Foto ${i + 1}`}>
-                  <img src={p} alt="" />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        <Gallery photos={l.photos} alt={`${l.brand} ${l.model}`} />
 
         <aside className="listing__summary">
           <h1>

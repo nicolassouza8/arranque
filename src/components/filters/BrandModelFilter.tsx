@@ -92,17 +92,19 @@ export function ModelFilter({ filters: f, facets, update }: { filters: ListingFi
   const [q, setQ] = useState('');
   const [all, setAll] = useState(false);
 
-  const scopeBrands = new Set([...(f.brands ?? []), ...(f.models ?? []).map((k) => splitModelKey(k).brand)]);
+  // Só restringe a lista quando o usuário marca uma MARCA. Marcando só modelos, a lista
+  // continua completa, pra dar pra somar modelos de marcas diferentes (ex.: Onix + HB20).
+  const scopeBrands = new Set(f.brands ?? []);
   const scoped = scopeBrands.size > 0;
 
   const models = [...new Set<ModelKey>([...Object.keys(facets.models), ...(f.excludeModels ?? []), ...(f.models ?? [])])]
       .filter((k) => !f.excludeBrands?.includes(splitModelKey(k).brand))
-      .filter((k) => !scoped || scopeBrands.has(splitModelKey(k).brand))
+      .filter((k) => !scoped || scopeBrands.has(splitModelKey(k).brand) || f.models?.includes(k))
     .sort((a, b) => (facets.models[b] ?? 0) - (facets.models[a] ?? 0) || a.localeCompare(b));
 
   const label = (k: ModelKey) => {
     const { brand, model } = splitModelKey(k);
-    return scoped && scopeBrands.size === 1 ? model : `${brand} ${model}`;
+    return scoped && scopeBrands.size === 1 && scopeBrands.has(brand) ? model : `${brand} ${model}`;
   };
   const shown = q ? models.filter((k) => normalize(label(k)).includes(normalize(q))) : all ? models : models.slice(0, TOP);
 

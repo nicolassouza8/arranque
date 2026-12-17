@@ -68,6 +68,7 @@ export function ListingCard({ listing: l, onHideModel, onHideBrand }: Props) {
     <Link to={`/anuncio/${l.id}`} className="card">
       <div className="card__media">
         <CarPhoto src={l.photos[0]} alt={`${l.brand} ${l.model}`} className="card__photo" />
+        {l.photos.length > 1 && <span className="card__photos">{l.photos.length} fotos</span>}
         {onHideModel && onHideBrand && <HideMenu listing={l} onHideModel={onHideModel} onHideBrand={onHideBrand} />}
       </div>
       <div className="card__body">
