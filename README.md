@@ -27,10 +27,11 @@ Não precisa configurar o caminho: o build usa `base: './'` e as rotas usam hash
 
 | Recurso | Como funciona |
 |---|---|
-| **Conferência da ficha técnica** | O anunciante escolhe marca → modelo → ano → versão; a ficha vem preenchida do catálogo. Se ele altera algo, o campo fica destacado e o anúncio mostra "N divergências" com a tabela *Anúncio × Ficha de fábrica*. Números têm tolerância (potência 3%, torque 5%, cilindrada 1%). |
+| **Conferência da ficha técnica** | A ficha é **opcional** para o vendedor. Se ele preencher **todos** os campos, ela é comparada com a de fábrica: igual → selo "Ficha técnica conferida"; diferente → "N divergências" com a tabela *Anúncio × Ficha de fábrica* (tolerância: potência 3%, torque 5%, cilindrada 1%). Em branco ou incompleta → o anúncio mostra a ficha da **base de referência** da versão, sem selo. Regra em `resolveListingSpec()` (`src/services/specs/specCheck.ts`). |
 | **Câmbio por foto** | Um modelo de visão analisa as fotos procurando o console (alavanca H × seletor P-R-N-D). Se nenhuma foto passar do limiar de confiança (padrão 85%), o anúncio recebe o aviso **"Câmbio não pode ser validado por imagem."** Se a foto contradiz o declarado, aparece um alerta. |
 | **Busca** | Filtros no padrão dos grandes classificados (localização, marca, modelo, ano, preço, km, selos, câmbio, combustível, motorização, potência, carroceria) com contagem por opção. Ficam na URL (dá pra compartilhar). Ordenação inclui **ano mais antigo** (projetos/clássicos). |
 | **Ocultar marca/modelo** | Pelo ⊘ na lista de marcas/modelos, pela seção "Não quero ver" ou pelo menu do card. Fica salvo no navegador. |
+| **Ficha completa** | Abaixo da ficha técnica, blocos expansíveis como na ShopCar: dimensões e capacidades, desempenho e consumo (com autonomia calculada), motorização, suspensão/freios/rodas. Vem da base de referência (`src/data/details.sample.ts`, dados de exemplo). |
 | **IPVA** | Tag "Não paga mais IPVA" dentro do anúncio quando o carro já tem idade de fabricação para isenção no estado. Regras em `src/data/ipvaRules.ts`: 20 anos em todo o país (EC 137/2025) e prazos menores por estado. **Revisar todo ano.** |
 
 ## Estrutura

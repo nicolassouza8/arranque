@@ -1,7 +1,7 @@
 import type { Listing, NewListingInput, PhotoAnalysis } from '../domain/types';
 import type { ListingRepository } from './listings/ListingRepository';
 import type { SpecProvider } from './specs/SpecProvider';
-import { checkSpec } from './specs/specCheck';
+import { resolveListingSpec } from './specs/specCheck';
 import type { TransmissionDetector } from './transmission/TransmissionDetector';
 import { buildTransmissionCheck } from './transmission/transmissionCheck';
 
@@ -24,12 +24,15 @@ export class ListingService {
     const reference = input.versionId ? await this.specs.getVersion(input.versionId) : undefined;
     const photo = photoAnalysis ?? (await this.detector.analyze(input.photos));
 
+    const { transmission, declaredSpec: rawDeclared, ...rest } = input;
+    const resolved = resolveListingSpec(rawDeclared, reference, input.modelYear, transmission);
+
     const listing: Listing = {
-      ...input,
+      ...rest,
+      ...resolved,
       id: crypto.randomUUID(),
       createdAt: new Date().toISOString(),
-      specCheck: checkSpec(input.declaredSpec, reference, input.modelYear),
-      transmissionCheck: buildTransmissionCheck(input.declaredSpec.transmission, photo, reference?.spec.transmission),
+      transmissionCheck: buildTransmissionCheck(resolved.spec.transmission, photo, reference?.spec.transmission),
     };
     await this.repo.save(listing);
     return listing;

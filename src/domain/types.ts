@@ -33,7 +33,12 @@ export interface CatalogVersion {
 
 // ---------- Conferência da ficha técnica ----------
 
-export type SpecCheckStatus = 'conferida' | 'divergente' | 'sem_referencia';
+/**
+ * conferida / divergente: anunciante preencheu a ficha COMPLETA e ela foi comparada com a de fábrica.
+ * sem_referencia: ficha completa, mas a versão não está no catálogo (nada a comparar).
+ * nao_informada: anunciante não preencheu (ou deixou incompleta) -> exibimos a base de referência, sem selo.
+ */
+export type SpecCheckStatus = 'conferida' | 'divergente' | 'sem_referencia' | 'nao_informada';
 
 export interface SpecDivergence {
   field: keyof TechSpec;
@@ -79,6 +84,12 @@ export interface TransmissionCheck {
 
 // ---------- Anúncio ----------
 
+/** Ficha exibida no anúncio. Câmbio é sempre conhecido; os demais podem faltar em versões fora do catálogo. */
+export type ListingSpec = Partial<TechSpec> & Pick<TechSpec, 'transmission'>;
+
+/** De onde veio a ficha exibida. */
+export type SpecSource = 'anunciante' | 'referencia' | 'minima';
+
 export interface Listing {
   id: string;
   versionId?: string; // id no catálogo, se o anunciante escolheu uma versão de referência
@@ -94,14 +105,21 @@ export interface Listing {
   state: string;
   description: string;
   photos: string[]; // URLs ou data URLs
-  declaredSpec: TechSpec;
+  /** ficha preenchida pelo anunciante; só existe quando ele preencheu TODOS os campos */
+  declaredSpec?: TechSpec;
+  /** ficha exibida: a do anunciante ou, sem ela, a da base de referência da versão */
+  spec: ListingSpec;
+  specSource: SpecSource;
   specCheck: SpecCheckResult;
   transmissionCheck: TransmissionCheck;
   createdAt: string;
   seed?: boolean; // anúncio de exemplo (não editável)
 }
 
-export type NewListingInput = Omit<Listing, 'id' | 'createdAt' | 'specCheck' | 'transmissionCheck' | 'seed'>;
+export type NewListingInput = Omit<Listing, 'id' | 'createdAt' | 'specCheck' | 'transmissionCheck' | 'seed' | 'spec' | 'specSource'> & {
+  /** câmbio informado no cadastro básico; usado quando não há ficha completa nem versão de referência */
+  transmission?: Transmission;
+};
 
 /** Selos de confiança do site (equivalem aos "Vistoriado", "Selo Montadora" de outros sites). */
 export type Seal = 'ficha_conferida' | 'cambio_foto';

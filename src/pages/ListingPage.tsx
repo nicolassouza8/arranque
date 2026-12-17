@@ -5,11 +5,25 @@ import { Gallery } from '../components/Gallery';
 import { formatSpecValue, SPEC_FIELD_LABEL, TRANSMISSION_LABEL } from '../domain/labels';
 import type { CatalogVersion, Listing, TechSpec } from '../domain/types';
 import { FeatureList } from '../components/FeatureList';
+import { SpecDetails } from '../components/SpecDetails';
+import type { VehicleDetails } from '../data/details.sample';
 import { formatKm, formatPercent, formatPrice } from '../lib/format';
 import { listingRepository, specProvider } from '../services/container';
 import { IpvaTag } from '../components/IpvaTag';
 
 const FIELDS = Object.keys(SPEC_FIELD_LABEL) as (keyof TechSpec)[];
+
+/** Explica de onde veio a ficha exibida. */
+function SpecSourceNote({ listing: l }: { listing: Listing }) {
+  const st = l.specCheck.status;
+  if (st === 'conferida') return <p className="spec__note spec__note--ok">✓ Preenchida pelo anunciante e igual à ficha de fábrica.</p>;
+  if (st === 'divergente')
+    return <p className="spec__note spec__note--warn">Preenchida pelo anunciante, com diferenças em relação à ficha de fábrica (destacadas abaixo).</p>;
+  if (st === 'sem_referencia') return <p className="spec__note">Preenchida pelo anunciante. Versão fora do catálogo: sem conferência.</p>;
+  if (l.specSource === 'referencia')
+    return <p className="spec__note">Ficha de referência da versão, da nossa base. O anunciante não preencheu a ficha técnica, então ela não foi conferida.</p>;
+  return <p className="spec__note">O anunciante não preencheu a ficha técnica e a versão não está na nossa base: aparece só o câmbio informado.</p>;
+}
 
 export function ListingPage() {
   const { id } = useParams();
@@ -18,15 +32,20 @@ export function ListingPage() {
   const [interest, setInterest] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [reference, setReference] = useState<CatalogVersion | undefined>();
+  const [details, setDetails] = useState<VehicleDetails | undefined>();
 
   useEffect(() => {
     // trocar de anúncio zera o estado da página anterior
     setInterest(false);
     setConfirmDelete(false);
     setReference(undefined);
+    setDetails(undefined);
     listingRepository.get(id!).then((l) => {
       setListing(l ?? null);
-      if (l?.versionId) specProvider.getVersion(l.versionId).then(setReference);
+      if (l?.versionId) {
+        specProvider.getVersion(l.versionId).then(setReference);
+        specProvider.getDetails(l.versionId).then(setDetails);
+      }
     });
   }, [id]);
 
@@ -42,6 +61,7 @@ export function ListingPage() {
   const l = listing;
   const divergent = new Set(l.specCheck.divergences.map((d) => d.field));
   const tc = l.transmissionCheck;
+  const compared = l.specCheck.status === 'conferida' || l.specCheck.status === 'divergente';
 
   return (
     <div className="container page listing">
@@ -61,7 +81,7 @@ export function ListingPage() {
           <dl className="facts">
             <div><dt>Ano</dt><dd>{l.manufactureYear}/{l.modelYear}</dd></div>
             <div><dt>KM</dt><dd>{formatKm(l.mileageKm)}</dd></div>
-            <div><dt>Câmbio</dt><dd>{TRANSMISSION_LABEL[l.declaredSpec.transmission]}</dd></div>
+            <div><dt>Câmbio</dt><dd>{TRANSMISSION_LABEL[l.spec.transmission]}</dd></div>
             <div><dt>Cor</dt><dd>{l.color}</dd></div>
             <div><dt>Cidade</dt><dd>{l.city} - {l.state}</dd></div>
           </dl>
@@ -125,27 +145,23 @@ export function ListingPage() {
       <div className="spec-grid">
         <section className="spec spec--table">
           <h2>Ficha técnica</h2>
-          {l.specCheck.status === 'sem_referencia' && (
-            <p className="muted">Versão fora do catálogo de referência: ficha informada pelo anunciante, sem conferência.</p>
-          )}
+          <SpecSourceNote listing={l} />
           <table className="spec-table">
             <thead>
               <tr>
                 <th>Item</th>
-                <th>Anúncio</th>
-                {l.specCheck.status !== 'sem_referencia' && <th>Ficha de fábrica</th>}
+                <th>{l.specSource === 'referencia' ? 'Referência' : 'Anúncio'}</th>
+                {compared && <th>Ficha de fábrica</th>}
               </tr>
             </thead>
             <tbody>
-              {FIELDS.map((f) => {
+              {FIELDS.filter((f) => l.spec[f] !== undefined).map((f) => {
                 const d = l.specCheck.divergences.find((x) => x.field === f && x.label === SPEC_FIELD_LABEL[f]);
                 return (
                   <tr key={f} className={divergent.has(f) && d ? 'row--warn' : ''}>
                     <th scope="row">{SPEC_FIELD_LABEL[f]}</th>
-                    <td>{formatSpecValue(f, l.declaredSpec)}</td>
-                    {l.specCheck.status !== 'sem_referencia' && (
-                      <td>{d ? <span className="warn-text">{d.reference}</span> : '✓'}</td>
-                    )}
+                    <td>{formatSpecValue(f, l.spec)}</td>
+                    {compared && <td>{d ? <span className="warn-text">{d.reference}</span> : '✓'}</td>}
                   </tr>
                 );
               })}
@@ -160,6 +176,7 @@ export function ListingPage() {
                 ))}
             </tbody>
           </table>
+          {details && <SpecDetails details={details} />}
         </section>
         <section className="spec spec--features" aria-labelledby="features-title">
           <h2 id="features-title">Itens de série</h2>

@@ -5,23 +5,18 @@ import type { BodyType, CatalogVersion, Fuel, PhotoAnalysis, TechSpec, Transmiss
 import { formatPercent } from '../lib/format';
 import { listingService, specProvider, transmissionDetector } from '../services/container';
 import { resizeImage } from '../services/images';
-import { checkSpec } from '../services/specs/specCheck';
+import { checkSpec, isCompleteSpec } from '../services/specs/specCheck';
 import { buildTransmissionCheck } from '../services/transmission/transmissionCheck';
 
 const MAX_PHOTOS = 8;
 const THIS_YEAR = new Date().getFullYear();
 
-const EMPTY_SPEC: TechSpec = {
-  engine: '',
-  displacementCc: 1000,
-  powerCv: 0,
-  torqueKgfm: 0,
-  transmission: 'manual',
-  gears: 5,
-  fuel: 'flex',
-  doors: 4,
-  bodyType: 'hatch',
-};
+/** Ficha começa vazia: preencher é opcional (só a ficha completa ganha conferência). */
+const EMPTY_SPEC: Partial<TechSpec> = {};
+const SPEC_FIELDS = Object.keys(SPEC_FIELD_LABEL) as (keyof TechSpec)[];
+
+/** número vazio vira undefined (campo não preenchido) */
+const num = (v: string) => (v.trim() === '' ? undefined : Number(v.replace(',', '.')));
 
 export function NewListingPage() {
   const navigate = useNavigate();
@@ -38,7 +33,9 @@ export function NewListingPage() {
   const [reference, setReference] = useState<CatalogVersion | undefined>();
 
   // --- ficha + dados do anúncio
-  const [spec, setSpec] = useState<TechSpec>(EMPTY_SPEC);
+  const [spec, setSpec] = useState<Partial<TechSpec>>(EMPTY_SPEC);
+  /** câmbio do cadastro básico: obrigatório só para carro fora do catálogo */
+  const [basicTransmission, setBasicTransmission] = useState<Transmission | ''>('');
   const [km, setKm] = useState(0);
   const [price, setPrice] = useState(0);
   const [color, setColor] = useState('');
@@ -72,16 +69,31 @@ export function NewListingPage() {
 
   const chooseVersion = (id: string) => {
     const v = versions.find((x) => x.id === id);
-    setReference(v);
-    if (v) setSpec({ ...v.spec }); // preenche a ficha a partir do catálogo
+    setReference(v); // a ficha NÃO é pré-preenchida: o selo só vale se o vendedor preencher
   };
 
-  const liveCheck = useMemo(() => checkSpec(spec, custom ? undefined : reference, modelYear), [spec, reference, custom, modelYear]);
-  const divergent = new Set(liveCheck.divergences.map((d) => d.field));
+  // fora do catálogo, o câmbio vem do cadastro básico
+  const effectiveSpec: Partial<TechSpec> = custom && basicTransmission ? { ...spec, transmission: basicTransmission } : spec;
+  const filled = SPEC_FIELDS.filter((f) => effectiveSpec[f] !== undefined && effectiveSpec[f] !== '').length;
+  const complete = isCompleteSpec(effectiveSpec);
+  const liveCheck = useMemo(
+    () => (complete ? checkSpec(effectiveSpec as TechSpec, custom ? undefined : reference, modelYear) : undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [JSON.stringify(effectiveSpec), complete, reference, custom, modelYear],
+  );
+  const divergent = new Set(liveCheck?.divergences.map((d) => d.field));
+  const warn = (f: keyof TechSpec) => (divergent.has(f) ? 'field--warn' : '');
 
-  const setField = <K extends keyof TechSpec>(k: K, v: TechSpec[K]) => {
-    setSpec((s) => ({ ...s, [k]: v }));
+  const setField = <K extends keyof TechSpec>(k: K, v: TechSpec[K] | undefined) => {
+    setSpec((s) => ({ ...s, [k]: v === '' ? undefined : v }));
   };
+
+  /** câmbio que o anúncio vai exibir: o da ficha completa, senão o da referência, senão o do cadastro */
+  const shownTransmission: Transmission | undefined = complete
+    ? effectiveSpec.transmission
+    : custom
+      ? basicTransmission || undefined
+      : reference?.spec.transmission;
 
   const addPhotos = async (files: FileList | null) => {
     if (!files) return;
@@ -105,12 +117,13 @@ export function NewListingPage() {
     }
   };
 
-  const previewCheck = analysis && buildTransmissionCheck(spec.transmission, analysis, reference?.spec.transmission);
+  const previewCheck = analysis && shownTransmission && buildTransmissionCheck(shownTransmission, analysis, reference?.spec.transmission);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     if (!brand || !model || (custom ? !versionName : !reference)) return setError('Escolha marca, modelo e versão.');
+    if (custom && !basicTransmission) return setError('Informe o câmbio.');
     if (price <= 0) return setError('Informe o preço.');
     if (!city) return setError('Informe a cidade.');
     setSaving(true);
@@ -130,7 +143,8 @@ export function NewListingPage() {
           state: uf,
           description,
           photos,
-          declaredSpec: spec,
+          declaredSpec: complete ? (effectiveSpec as TechSpec) : undefined, // incompleta = não declarada
+          transmission: custom ? (basicTransmission as Transmission) : undefined,
         },
         analysis,
       );
@@ -158,6 +172,7 @@ export function NewListingPage() {
                 setModel('');
                 setReference(undefined);
                 setSpec(EMPTY_SPEC);
+                setBasicTransmission('');
               }}
             />
             Meu carro não está na lista (a ficha não será conferida)
@@ -206,68 +221,103 @@ export function NewListingPage() {
                 </select>
               )}
             </label>
+            {custom && (
+              <label>
+                Câmbio
+                <select id="basic-cambio" value={basicTransmission} onChange={(e) => setBasicTransmission(e.target.value as Transmission | '')} required>
+                  <option value="">Selecione</option>
+                  {Object.entries(TRANSMISSION_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </label>
+            )}
           </div>
         </section>
 
-        {/* 2. Ficha técnica */}
+        {/* 2. Ficha técnica (opcional) */}
         <section className="form__section">
-          <h2>2. Ficha técnica</h2>
+          <h2>
+            2. Ficha técnica <span className="optional">opcional</span>
+          </h2>
           <p className="muted">
+            Preencha <strong>todos</strong> os campos para o anúncio ganhar o selo <span className="badge badge--ok">✓ Ficha técnica conferida</span>.
             {custom
-              ? 'Preencha a ficha do carro. Sem versão de referência, ela aparece como "não conferida".'
-              : 'Preenchida com a ficha de fábrica. Se o seu carro for diferente, ajuste: as diferenças ficam visíveis no anúncio.'}
+              ? ' Se não preencher, o anúncio mostra só o câmbio.'
+              : ' Se deixar em branco (ou incompleta), o anúncio mostra a ficha de referência da versão, sem selo.'}
           </p>
+          <div className="spec-progress" aria-live="polite">
+            <div className="spec-progress__bar"><span style={{ width: `${(filled / SPEC_FIELDS.length) * 100}%` }} /></div>
+            <span>{filled} de {SPEC_FIELDS.length} preenchidos</span>
+            {filled > (custom && basicTransmission ? 1 : 0) && (
+              <button type="button" className="link-btn" onClick={() => setSpec(EMPTY_SPEC)}>Limpar ficha</button>
+            )}
+          </div>
           <div className="form__row">
-            <label className={divergent.has('engine') ? 'field--warn' : ''}>
+            <label className={warn('engine')}>
               {SPEC_FIELD_LABEL.engine}
-              <input value={spec.engine} onChange={(e) => setField('engine', e.target.value)} placeholder="1.0 Turbo" />
+              <input id="sp-engine" value={spec.engine ?? ''} onChange={(e) => setField('engine', e.target.value)} placeholder="Ex.: 1.0 Turbo" />
             </label>
-            <label className={divergent.has('displacementCc') ? 'field--warn' : ''}>
+            <label className={warn('displacementCc')}>
               {SPEC_FIELD_LABEL.displacementCc} (cm³)
-              <input type="number" value={spec.displacementCc} onChange={(e) => setField('displacementCc', Number(e.target.value))} />
+              <input id="sp-cc" type="number" value={spec.displacementCc ?? ''} onChange={(e) => setField('displacementCc', num(e.target.value))} placeholder="Ex.: 999" />
             </label>
-            <label className={divergent.has('powerCv') ? 'field--warn' : ''}>
+            <label className={warn('powerCv')}>
               {SPEC_FIELD_LABEL.powerCv} (cv)
-              <input type="number" value={spec.powerCv} onChange={(e) => setField('powerCv', Number(e.target.value))} />
+              <input id="sp-cv" type="number" value={spec.powerCv ?? ''} onChange={(e) => setField('powerCv', num(e.target.value))} placeholder="Ex.: 116" />
             </label>
-            <label className={divergent.has('torqueKgfm') ? 'field--warn' : ''}>
+            <label className={warn('torqueKgfm')}>
               {SPEC_FIELD_LABEL.torqueKgfm} (kgfm)
-              <input type="number" step="0.1" value={spec.torqueKgfm} onChange={(e) => setField('torqueKgfm', Number(e.target.value))} />
+              <input id="sp-torque" type="number" step="0.1" value={spec.torqueKgfm ?? ''} onChange={(e) => setField('torqueKgfm', num(e.target.value))} placeholder="Ex.: 16,8" />
             </label>
-            <label className={divergent.has('transmission') ? 'field--warn' : ''}>
-              {SPEC_FIELD_LABEL.transmission}
-              <select value={spec.transmission} onChange={(e) => { setField('transmission', e.target.value as Transmission); }}>
-                {Object.entries(TRANSMISSION_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </label>
-            <label className={divergent.has('gears') ? 'field--warn' : ''}>
+            {!custom && (
+              <label className={warn('transmission')}>
+                {SPEC_FIELD_LABEL.transmission}
+                <select id="sp-cambio" value={spec.transmission ?? ''} onChange={(e) => setField('transmission', (e.target.value || undefined) as Transmission | undefined)}>
+                  <option value="">—</option>
+                  {Object.entries(TRANSMISSION_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+              </label>
+            )}
+            <label className={warn('gears')}>
               {SPEC_FIELD_LABEL.gears}
-              <input type="number" min={1} max={12} value={spec.gears} onChange={(e) => setField('gears', Number(e.target.value))} />
+              <input id="sp-marchas" type="number" min={1} max={12} value={spec.gears ?? ''} onChange={(e) => setField('gears', num(e.target.value))} />
             </label>
-            <label className={divergent.has('fuel') ? 'field--warn' : ''}>
+            <label className={warn('fuel')}>
               {SPEC_FIELD_LABEL.fuel}
-              <select value={spec.fuel} onChange={(e) => setField('fuel', e.target.value as Fuel)}>
+              <select id="sp-comb" value={spec.fuel ?? ''} onChange={(e) => setField('fuel', (e.target.value || undefined) as Fuel | undefined)}>
+                <option value="">—</option>
                 {Object.entries(FUEL_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </label>
-            <label className={divergent.has('doors') ? 'field--warn' : ''}>
+            <label className={warn('doors')}>
               {SPEC_FIELD_LABEL.doors}
-              <input type="number" min={2} max={5} value={spec.doors} onChange={(e) => setField('doors', Number(e.target.value))} />
+              <input id="sp-portas" type="number" min={2} max={5} value={spec.doors ?? ''} onChange={(e) => setField('doors', num(e.target.value))} />
             </label>
-            <label className={divergent.has('bodyType') ? 'field--warn' : ''}>
+            <label className={warn('bodyType')}>
               {SPEC_FIELD_LABEL.bodyType}
-              <select value={spec.bodyType} onChange={(e) => setField('bodyType', e.target.value as BodyType)}>
+              <select id="sp-carroceria" value={spec.bodyType ?? ''} onChange={(e) => setField('bodyType', (e.target.value || undefined) as BodyType | undefined)}>
+                <option value="">—</option>
                 {Object.entries(BODY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </label>
           </div>
-          {liveCheck.status === 'divergente' && (
-            <div className="notice notice--warn">
-              Diferente da ficha de fábrica em: {liveCheck.divergences.map((d) => `${d.label} (fábrica: ${d.reference})`).join('; ')}.
-              O anúncio será marcado com divergência.
+          {filled > 0 && !complete && (
+            <div className="notice notice--muted">
+              Faltam {SPEC_FIELDS.length - filled} {SPEC_FIELDS.length - filled === 1 ? 'campo' : 'campos'}. Incompleta, a ficha não é usada
+              {custom ? '.' : ': o anúncio mostra a ficha de referência da versão, sem selo.'}
             </div>
           )}
-          {liveCheck.status === 'conferida' && <div className="notice notice--ok">✓ Ficha igual à de fábrica.</div>}
+          {liveCheck?.status === 'divergente' && (
+            <div className="notice notice--warn">
+              Diferente da ficha de fábrica em: {liveCheck.divergences.map((d) => `${d.label} (fábrica: ${d.reference})`).join('; ')}.
+              O anúncio mostrará essas divergências.
+            </div>
+          )}
+          {liveCheck?.status === 'conferida' && (
+            <div className="notice notice--ok">✓ Ficha completa e igual à de fábrica: o anúncio ganha o selo de ficha conferida.</div>
+          )}
+          {liveCheck?.status === 'sem_referencia' && (
+            <div className="notice notice--muted">Ficha completa. Como a versão não está no catálogo, ela aparece sem conferência.</div>
+          )}
         </section>
 
         {/* 3. Fotos + câmbio */}
@@ -305,7 +355,7 @@ export function NewListingPage() {
           </div>
           {previewCheck?.status === 'nao_validavel' && (
             <div className="notice notice--muted">
-              {IMAGE_DISCLAIMER} O anúncio mostrará esse aviso e o câmbio declarado ({TRANSMISSION_LABEL[spec.transmission]}).
+              {IMAGE_DISCLAIMER} O anúncio mostrará esse aviso{shownTransmission ? ` e o câmbio ${TRANSMISSION_LABEL[shownTransmission].toLowerCase()}` : ''}.
             </div>
           )}
           {previewCheck?.status === 'confirmado_por_imagem' && (
@@ -316,7 +366,7 @@ export function NewListingPage() {
           {previewCheck?.status === 'divergente_imagem' && (
             <div className="notice notice--warn">
               A foto {(analysis!.photoIndex ?? 0) + 1} parece de câmbio {analysis!.verdict === 'manual' ? 'manual' : 'automático'} (
-              {formatPercent(analysis!.confidence)}), mas você declarou {TRANSMISSION_LABEL[spec.transmission].toLowerCase()}. Confira.
+              {formatPercent(analysis!.confidence)}), mas o anúncio indica {TRANSMISSION_LABEL[shownTransmission!].toLowerCase()}. Confira.
             </div>
           )}
         </section>

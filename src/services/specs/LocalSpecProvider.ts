@@ -1,4 +1,5 @@
 import catalog from '../../data/catalog.sample.json';
+import { DETAILS } from '../../data/details.sample';
 import type { CatalogVersion } from '../../domain/types';
 import type { SpecProvider } from './SpecProvider';
 
@@ -28,6 +29,10 @@ export class LocalSpecProvider implements SpecProvider {
     const seen = new Map<string, { brand: string; model: string }>();
     for (const v of this.versions) seen.set(`${v.brand}|${v.model}`, { brand: v.brand, model: v.model });
     return [...seen.values()];
+  }
+
+  async getDetails(id: string) {
+    return DETAILS[id];
   }
 
   async getVersion(id: string) {

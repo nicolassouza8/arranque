@@ -15,9 +15,10 @@ export function normalize(s: string) {
   return s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }
 
-const inRange = (v: number, r?: Range) => !r || ((r.min === undefined || v >= r.min) && (r.max === undefined || v <= r.max));
+const inRange = (v: number | undefined, r?: Range) =>
+  !r || (v !== undefined && (r.min === undefined || v >= r.min) && (r.max === undefined || v <= r.max));
 
-const has = <T,>(list: T[] | undefined, v: T) => !list?.length || list.includes(v);
+const has = <T,>(list: T[] | undefined, v: T | undefined) => !list?.length || (v !== undefined && list.includes(v));
 
 export function sealsOf(l: Listing): Seal[] {
   const s: Seal[] = [];
@@ -54,11 +55,11 @@ function passes(l: Listing, f: ListingFilters, skip?: Group): boolean {
     year: () => inRange(l.modelYear, f.year),
     price: () => inRange(l.priceBrl, f.price),
     km: () => inRange(l.mileageKm, f.km),
-    power: () => inRange(l.declaredSpec.powerCv, f.power),
-    engine: () => inRange(Math.round(l.declaredSpec.displacementCc / 100) / 10, f.engine),
-    transmissions: () => has(f.transmissions, l.declaredSpec.transmission),
-    fuels: () => has(f.fuels, l.declaredSpec.fuel),
-    bodies: () => has(f.bodies, l.declaredSpec.bodyType),
+    power: () => inRange(l.spec.powerCv, f.power),
+    engine: () => inRange(l.spec.displacementCc === undefined ? undefined : Math.round(l.spec.displacementCc / 100) / 10, f.engine),
+    transmissions: () => has(f.transmissions, l.spec.transmission),
+    fuels: () => has(f.fuels, l.spec.fuel),
+    bodies: () => has(f.bodies, l.spec.bodyType),
     seals: () => !f.seals?.length || f.seals.every((s) => sealsOf(l).includes(s)),
   };
   return (Object.keys(checks) as Group[]).every((g) => g === skip || checks[g]());
@@ -75,9 +76,9 @@ const SORTERS: Record<SortKey, (a: Listing, b: Listing) => number> = {
   mais_antigo: (a, b) => a.modelYear - b.modelYear || a.mileageKm - b.mileageKm,
 };
 
-function count<K extends string>(items: Listing[], key: (l: Listing) => K | K[]): Partial<Record<K, number>> {
+function count<K extends string>(items: Listing[], key: (l: Listing) => K | K[] | undefined): Partial<Record<K, number>> {
   const out: Partial<Record<K, number>> = {};
-  for (const l of items) for (const k of [key(l)].flat() as K[]) out[k] = (out[k] ?? 0) + 1;
+  for (const l of items) for (const k of [key(l)].flat() as (K | undefined)[]) if (k !== undefined) out[k] = (out[k] ?? 0) + 1;
   return out;
 }
 
@@ -90,9 +91,9 @@ export function computeFacets(all: Listing[], f: ListingFilters): Facets {
     brands: count(forBrandModel, (l) => l.brand) as Record<string, number>,
     models: count(forBrandModel, (l) => modelKey(l.brand, l.model)) as Record<string, number>,
     states: count(without('state'), (l) => l.state) as Record<string, number>,
-    transmissions: count(without('transmissions'), (l) => l.declaredSpec.transmission),
-    fuels: count(without('fuels'), (l) => l.declaredSpec.fuel),
-    bodies: count(without('bodies'), (l) => l.declaredSpec.bodyType),
+    transmissions: count(without('transmissions'), (l) => l.spec.transmission),
+    fuels: count(without('fuels'), (l) => l.spec.fuel),
+    bodies: count(without('bodies'), (l) => l.spec.bodyType),
     seals: count(without('seals'), sealsOf),
   };
 }

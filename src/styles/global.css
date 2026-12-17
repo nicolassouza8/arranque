@@ -321,3 +321,35 @@ textarea { width: 100%; resize: vertical; }
   .about { padding: 20px; }
   .about__text { font-size: 17px; }
 }
+
+.spec__note { margin: -4px 0 12px; font-size: 14px; color: var(--muted); }
+.spec__note--ok { color: #067647; }
+.spec__note--warn { color: var(--warn); }
+.optional { font-size: 12px; font-weight: 600; color: var(--muted); background: #efe9e2; border-radius: 999px; padding: 2px 8px; vertical-align: middle; margin-left: 6px; }
+.spec-progress { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.spec-progress__bar { flex: 0 0 160px; height: 6px; border-radius: 3px; background: #efe9e2; overflow: hidden; }
+.spec-progress__bar span { display: block; height: 100%; background: var(--action); border-radius: 3px; transition: width .2s; }
+@media (prefers-reduced-motion: reduce) { .spec-progress__bar span { transition: none; } }
+.form label.checkbox { flex-direction: row; align-items: center; gap: 8px; font-weight: 500; }
+.form label.checkbox input { width: 18px; height: 18px; accent-color: var(--ink); margin: 0; }
+
+/* ficha completa expansível */
+.xspec { margin-top: 22px; }
+.xspec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.xspec__head h3 { margin: 0; font-size: 16px; }
+.xspec__block { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.xspec__block + .xspec__block { margin-top: 8px; }
+.xspec__block summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'title chev' 'peek chev'; column-gap: 12px; padding: 12px 14px; border-radius: 10px; }
+.xspec__block summary::-webkit-details-marker { display: none; }
+.xspec__block summary::after { content: ''; grid-area: chev; align-self: center; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; margin-right: 4px; }
+.xspec__block[open] summary::after { transform: rotate(-135deg); }
+.xspec__block summary:hover { background: #faf7f3; }
+.xspec__title { grid-area: title; font-weight: 700; font-size: 15px; }
+.xspec__peek { grid-area: peek; font-size: 13px; color: var(--muted); }
+.xspec__block[open] .xspec__peek { display: none; }
+.xspec__rows { margin: 0; padding: 0 14px 10px; }
+.xspec__rows div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.xspec__rows dt { color: var(--muted); }
+.xspec__rows dd { margin: 0; font-weight: 600; text-align: right; }
+.xspec__note { margin: 10px 0 0; }
+@media (prefers-reduced-motion: reduce) { .xspec__block summary::after { transition: none; } }

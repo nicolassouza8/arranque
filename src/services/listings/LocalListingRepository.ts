@@ -11,7 +11,9 @@ export class LocalListingRepository implements ListingRepository {
 
   private readUser(): Listing[] {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]') as Listing[];
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]') as Listing[];
+      // formato antigo: só tinha declaredSpec (sempre completa)
+      return raw.map((l) => (l.spec ? l : { ...l, spec: l.declaredSpec!, specSource: 'anunciante' as const }));
     } catch {
       return [];
     }

@@ -9,7 +9,8 @@ export function SpecCheckBadge({ check }: { check: SpecCheckResult }) {
         ! {check.divergences.length} {check.divergences.length === 1 ? 'divergência' : 'divergências'} na ficha
       </span>
     );
-  return <span className="badge badge--muted">Ficha sem referência</span>;
+  // sem ficha completa do anunciante (ou sem referência pra comparar): nenhum selo
+  return null;
 }
 
 export function TransmissionBadge({ check }: { check: TransmissionCheck }) {

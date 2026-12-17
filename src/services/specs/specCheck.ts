@@ -1,5 +1,5 @@
 import { formatSpecValue, SPEC_FIELD_LABEL } from '../../domain/labels';
-import type { CatalogVersion, SpecCheckResult, SpecDivergence, TechSpec } from '../../domain/types';
+import type { CatalogVersion, ListingSpec, SpecCheckResult, SpecDivergence, SpecSource, TechSpec, Transmission } from '../../domain/types';
 
 /** Tolerância pra campos numéricos (fichas variam um pouco entre fontes e anos). */
 const NUMERIC_TOLERANCE: Partial<Record<keyof TechSpec, number>> = {
@@ -56,4 +56,36 @@ export function checkSpec(
     referenceVersionId: reference.id,
     checkedAt,
   };
+}
+
+const ALL_FIELDS = Object.keys(SPEC_FIELD_LABEL) as (keyof TechSpec)[];
+
+/** A ficha só conta como declarada quando TODOS os campos foram preenchidos. */
+export function isCompleteSpec(s: Partial<TechSpec> | undefined): s is TechSpec {
+  return !!s && ALL_FIELDS.every((f) => s[f] !== undefined && s[f] !== '' && !(typeof s[f] === 'number' && Number.isNaN(s[f])));
+}
+
+/**
+ * Decide qual ficha o anúncio exibe e se ganha conferência:
+ *  - ficha completa do anunciante  -> compara com a de fábrica (selo "conferida" ou divergências)
+ *  - sem ficha (ou incompleta)     -> exibe a base de referência da versão, sem selo
+ *  - sem ficha e sem referência    -> só o câmbio informado no cadastro
+ */
+export function resolveListingSpec(
+  declared: Partial<TechSpec> | undefined,
+  reference: CatalogVersion | undefined,
+  modelYear: number,
+  fallbackTransmission?: Transmission,
+): { spec: ListingSpec; specSource: SpecSource; specCheck: SpecCheckResult; declaredSpec?: TechSpec } {
+  if (isCompleteSpec(declared)) {
+    return { spec: declared, specSource: 'anunciante', specCheck: checkSpec(declared, reference, modelYear), declaredSpec: declared };
+  }
+  const specCheck: SpecCheckResult = {
+    status: 'nao_informada',
+    divergences: [],
+    referenceVersionId: reference?.id,
+    checkedAt: new Date().toISOString(),
+  };
+  if (reference) return { spec: { ...reference.spec }, specSource: 'referencia', specCheck };
+  return { spec: { transmission: fallbackTransmission ?? 'manual' }, specSource: 'minima', specCheck };
 }

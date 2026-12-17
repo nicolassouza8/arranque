@@ -1,6 +1,6 @@
 import catalog from './catalog.sample.json';
 import type { CatalogVersion, Listing, TechSpec } from '../domain/types';
-import { checkSpec } from '../services/specs/specCheck';
+import { resolveListingSpec } from '../services/specs/specCheck';
 import { buildTransmissionCheck } from '../services/transmission/transmissionCheck';
 import { mockPhotos } from './mockPhotos';
 
@@ -18,13 +18,16 @@ interface SeedInput {
   state: string;
   description: string;
   daysAgo: number;
-  /** sobrescreve campos da ficha pra simular anúncio com dado errado */
+  /** o vendedor preencheu a ficha completa? (sem isso, o anúncio usa a base de referência) */
+  sellerSpec?: boolean;
+  /** sobrescreve campos da ficha preenchida pra simular anúncio com dado errado (implica sellerSpec) */
   specOverride?: Partial<TechSpec>;
 }
 
 function makeSeed(s: SeedInput): Listing {
   const ref = byId(s.versionId);
-  const declaredSpec = { ...ref.spec, ...s.specOverride };
+  const declared = s.sellerSpec || s.specOverride ? { ...ref.spec, ...s.specOverride } : undefined;
+  const resolved = resolveListingSpec(declared, ref, s.year);
   return {
     id: s.id,
     versionId: ref.id,
@@ -40,12 +43,11 @@ function makeSeed(s: SeedInput): Listing {
     state: s.state,
     description: s.description,
     // fotos ilustrativas; o interior mostra o câmbio REAL da versão (útil pra testar divergências)
-    photos: mockPhotos(s.color, declaredSpec.bodyType, ref.spec.transmission),
-    declaredSpec,
-    specCheck: checkSpec(declaredSpec, ref, s.year),
+    photos: mockPhotos(s.color, ref.spec.bodyType, ref.spec.transmission),
+    ...resolved,
     transmissionCheck: buildTransmissionCheck(
-      declaredSpec.transmission,
-      { verdict: 'inconclusivo', confidence: 0, detector: 'nenhum', note: 'Anúncio sem fotos.' },
+      resolved.spec.transmission,
+      { verdict: 'inconclusivo', confidence: 0, detector: 'nenhum', note: 'Sem modelo de visão.' },
       ref.spec.transmission,
     ),
     createdAt: new Date(Date.now() - s.daysAgo * 86_400_000).toISOString(),
@@ -57,6 +59,7 @@ export const SEED_LISTINGS: Listing[] = [
   makeSeed({
     id: 'seed-onix-premier', versionId: 'chevrolet-onix-1.0t-premier-at', year: 2023, km: 28500, price: 92900,
     color: 'Branco', city: 'São Paulo', state: 'SP', daysAgo: 1,
+    sellerSpec: true,
     description: 'Único dono, sempre revisado na concessionária, com manual e chave reserva. Pneus trocados há 5 mil km e para-brisa original. Nunca bateu: aceito vistoria cautelar.',
   }),
   makeSeed({
@@ -74,11 +77,13 @@ export const SEED_LISTINGS: Listing[] = [
   makeSeed({
     id: 'seed-corolla-xei', versionId: 'toyota-corolla-2.0-xei-cvt', year: 2022, km: 33000, price: 139900,
     color: 'Preto', city: 'Belo Horizonte', state: 'MG', daysAgo: 4,
+    sellerSpec: true,
     description: 'Blindagem nível III-A com certificado do Exército e laudo cautelar aprovado. Revisões na rede Toyota, interior impecável, sem cheiro de cigarro.',
   }),
   makeSeed({
     id: 'seed-argo-drive', versionId: 'fiat-argo-1.0-drive-mt', year: 2023, km: 18900, price: 71900,
     color: 'Vermelho', city: 'Porto Alegre', state: 'RS', daysAgo: 5,
+    sellerSpec: true,
     description: 'Ainda na garantia de fábrica até 2026. Único dono, todas as revisões no plano da concessionária. Aceito troca por carro de menor valor.',
   }),
   makeSeed({
@@ -109,6 +114,7 @@ export const SEED_LISTINGS: Listing[] = [
   makeSeed({
     id: 'seed-tcross', versionId: 'vw-tcross-1.0-tsi-at', year: 2023, km: 21900, price: 124900,
     color: 'Azul', city: 'Campinas', state: 'SP', daysAgo: 4,
+    sellerSpec: true,
     description: 'Pacote de segurança completo. Sem detalhes de lataria, pneus novos, revisões na rede VW. Garantia de fábrica até 2026.',
   }),
   makeSeed({
@@ -145,6 +151,7 @@ export const SEED_LISTINGS: Listing[] = [
   makeSeed({
     id: 'seed-civic-lxs', versionId: 'honda-civic-1.8-lxs-at', year: 2010, km: 142000, price: 45900,
     color: 'Prata', city: 'Niterói', state: 'RJ', daysAgo: 5,
+    sellerSpec: true,
     description: 'Automático, revisões em dia e interior bem conservado. Suspensão revisada com amortecedores novos. Não paga mais IPVA no RJ.',
   }),
 ];

@@ -42,8 +42,9 @@ export function transmissionKind(t: Transmission): TransmissionKind {
   return t === 'manual' ? 'manual' : 'automatico';
 }
 
-export function formatSpecValue(field: keyof TechSpec, spec: TechSpec): string {
+export function formatSpecValue(field: keyof TechSpec, spec: Partial<TechSpec>): string {
   const v = spec[field];
+  if (v === undefined || v === '') return '—';
   switch (field) {
     case 'displacementCc':
       return `${v} cm³`;
