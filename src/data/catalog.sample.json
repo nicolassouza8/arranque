@@ -1,5 +1,5 @@
 {
- "_aviso": "DADOS DE EXEMPLO, valores aproximados. Substitua por uma fonte oficial antes de usar de verdade.",
+ "_aviso": "DADOS DE EXEMPLO, valores e itens de série aproximados. Substitua por uma fonte oficial antes de usar de verdade.",
  "versions": [
   {
    "id": "chevrolet-onix-1.0-lt-mt",
@@ -18,7 +18,26 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "ar_condicionado",
+    "assist_rampa",
+    "bluetooth",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "isofix",
+    "multimidia",
+    "retrovisores_eletricos",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "chevrolet-onix-1.0t-premier-at",
@@ -37,7 +56,41 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "airbags_cortina",
+    "airbags_laterais",
+    "ar_condicionado",
+    "ar_digital",
+    "assist_rampa",
+    "bancos_couro",
+    "bluetooth",
+    "camera_re",
+    "carregador_inducao",
+    "chave_presencial",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "farois_led",
+    "isofix",
+    "multimidia",
+    "painel_digital",
+    "partida_botao",
+    "piloto_automatico",
+    "ponto_cego",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "sensor_estac",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel",
+    "wifi"
+   ]
   },
   {
    "id": "hyundai-hb20-1.0-comfort-mt",
@@ -56,7 +109,25 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "ar_condicionado",
+    "assist_rampa",
+    "bluetooth",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "isofix",
+    "radio",
+    "retrovisores_eletricos",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "hyundai-hb20-1.0t-platinum-at",
@@ -75,7 +146,40 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "airbags_cortina",
+    "airbags_laterais",
+    "ar_condicionado",
+    "ar_digital",
+    "assist_rampa",
+    "bluetooth",
+    "camera_re",
+    "carregador_inducao",
+    "chave_presencial",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "farois_led",
+    "frenagem_autonoma",
+    "isofix",
+    "multimidia",
+    "painel_digital",
+    "partida_botao",
+    "piloto_automatico",
+    "ponto_cego",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "sensor_estac",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "vw-polo-1.0-mpi-mt",
@@ -94,7 +198,25 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "ar_condicionado",
+    "assist_rampa",
+    "bluetooth",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "isofix",
+    "radio",
+    "retrovisores_eletricos",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "vw-polo-1.0-tsi-highline-at",
@@ -113,7 +235,39 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "airbags_cortina",
+    "airbags_laterais",
+    "ar_condicionado",
+    "ar_digital",
+    "assist_rampa",
+    "bluetooth",
+    "camera_re",
+    "carregador_inducao",
+    "chave_presencial",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "farois_led",
+    "frenagem_autonoma",
+    "isofix",
+    "multimidia",
+    "painel_digital",
+    "partida_botao",
+    "piloto_automatico",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "sensor_estac",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "fiat-argo-1.0-drive-mt",
@@ -132,7 +286,26 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "ar_condicionado",
+    "assist_rampa",
+    "bluetooth",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "isofix",
+    "multimidia",
+    "retrovisores_eletricos",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "fiat-argo-1.3-drive-cvt",
@@ -151,7 +324,30 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "ar_condicionado",
+    "assist_rampa",
+    "bluetooth",
+    "camera_re",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "isofix",
+    "multimidia",
+    "piloto_automatico",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "sensor_estac",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "toyota-corolla-2.0-xei-cvt",
@@ -170,7 +366,40 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "sedan"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "airbags_cortina",
+    "airbags_laterais",
+    "ar_condicionado",
+    "ar_digital",
+    "assist_rampa",
+    "bancos_couro",
+    "bluetooth",
+    "camera_re",
+    "chave_presencial",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "farois_led",
+    "frenagem_autonoma",
+    "isofix",
+    "multimidia",
+    "painel_digital",
+    "partida_botao",
+    "piloto_adaptativo",
+    "piloto_automatico",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "sensor_estac",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "jeep-renegade-1.3t-longitude-at",
@@ -189,7 +418,40 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "suv"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "airbags_cortina",
+    "airbags_laterais",
+    "ar_condicionado",
+    "ar_digital",
+    "assist_rampa",
+    "bluetooth",
+    "camera_re",
+    "chave_presencial",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "farois_led",
+    "farol_neblina",
+    "frenagem_autonoma",
+    "isofix",
+    "multimidia",
+    "painel_digital",
+    "partida_botao",
+    "piloto_automatico",
+    "rack_teto",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "sensor_estac",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "renault-kwid-1.0-zen-mt",
@@ -208,7 +470,22 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "airbags_laterais",
+    "ar_condicionado",
+    "assist_rampa",
+    "bluetooth",
+    "controle_estabilidade",
+    "direcao_eletrica",
+    "isofix",
+    "radio",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos"
+   ]
   },
   {
    "id": "renault-duster-1.6-cvt",
@@ -227,7 +504,34 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "suv"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "airbags_laterais",
+    "ar_condicionado",
+    "assist_rampa",
+    "bluetooth",
+    "camera_re",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "farol_neblina",
+    "isofix",
+    "multimidia",
+    "piloto_automatico",
+    "ponto_cego",
+    "rack_teto",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "sensor_estac",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "fiat-mobi-1.0-like-mt",
@@ -246,7 +550,21 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "ar_condicionado",
+    "assist_rampa",
+    "bluetooth",
+    "controle_estabilidade",
+    "direcao_eletrica",
+    "isofix",
+    "radio",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos"
+   ]
   },
   {
    "id": "vw-tcross-1.0-tsi-at",
@@ -265,7 +583,39 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "suv"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "airbags_cortina",
+    "airbags_laterais",
+    "ar_condicionado",
+    "ar_digital",
+    "assist_rampa",
+    "bluetooth",
+    "camera_re",
+    "chave_presencial",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "farois_led",
+    "frenagem_autonoma",
+    "isofix",
+    "multimidia",
+    "painel_digital",
+    "partida_botao",
+    "piloto_automatico",
+    "rack_teto",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "sensor_estac",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "fiat-toro-2.0-diesel-at",
@@ -284,7 +634,41 @@
     "fuel": "diesel",
     "doors": 4,
     "bodyType": "picape"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "airbags_cortina",
+    "airbags_laterais",
+    "ar_condicionado",
+    "ar_digital",
+    "assist_rampa",
+    "bancos_couro",
+    "bluetooth",
+    "camera_re",
+    "chave_presencial",
+    "computador_bordo",
+    "controle_estabilidade",
+    "controle_tracao",
+    "direcao_eletrica",
+    "espelhamento",
+    "farois_led",
+    "farol_neblina",
+    "isofix",
+    "multimidia",
+    "painel_digital",
+    "partida_botao",
+    "piloto_automatico",
+    "ponto_cego",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "sensor_estac",
+    "tracao_4x4",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   },
   {
    "id": "vw-fusca-1.6-93",
@@ -303,7 +687,8 @@
     "fuel": "gasolina",
     "doors": 2,
     "bodyType": "sedan"
-   }
+   },
+   "features": []
   },
   {
    "id": "chevrolet-corsa-1.0-wind",
@@ -322,7 +707,10 @@
     "fuel": "gasolina",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "radio"
+   ]
   },
   {
    "id": "fiat-uno-mille-fire",
@@ -341,7 +729,10 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "hatch"
-   }
+   },
+   "features": [
+    "radio"
+   ]
   },
   {
    "id": "honda-civic-1.8-lxs-at",
@@ -360,7 +751,22 @@
     "fuel": "flex",
     "doors": 4,
     "bodyType": "sedan"
-   }
+   },
+   "features": [
+    "abs",
+    "airbag_duplo",
+    "ar_condicionado",
+    "computador_bordo",
+    "direcao_hidraulica",
+    "piloto_automatico",
+    "radio",
+    "retrovisores_eletricos",
+    "rodas_liga",
+    "travas_eletricas",
+    "usb",
+    "vidros_eletricos",
+    "volante_regulavel"
+   ]
   }
  ]
 }

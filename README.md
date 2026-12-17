@@ -63,7 +63,7 @@ Cada serviço é uma **interface + implementação**. Pra evoluir pra sistema de
 
 ## Limitações do protótipo (importante)
 
-- **Catálogo de fichas é de exemplo**, com valores aproximados e só 10 versões. Precisa de uma fonte de dados real.
+- **Catálogo de fichas é de exemplo**, com valores e itens de série aproximados (19 versões). Precisa de uma fonte de dados real.
 - **Sem modelo de câmbio incluído.** Sem ele, todo anúncio sai com o disclaimer. Veja `public/models/transmission/README.md` para treinar um no Teachable Machine (sem código).
 - **Anúncios ficam no `localStorage`** do navegador: cada pessoa só vê os próprios + os de exemplo.
 - Fotos são reduzidas para ~960px, e cabem umas poucas dezenas no navegador.

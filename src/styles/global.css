@@ -295,3 +295,29 @@ textarea { width: 100%; resize: vertical; }
 /* no celular a troca é por gesto: setas escondidas */
 @media (hover: none) { .cphotos__nav { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cphotos__nav, .cphotos__dots span { transition: none; } }
+
+/* "Sobre o carro" em destaque */
+.about { position: relative; margin-top: 22px; background: var(--card); border-radius: var(--radius); padding: 24px 26px 26px; box-shadow: 0 1px 2px rgba(23, 21, 28, .06); border-left: 5px solid var(--action); overflow: hidden; }
+.about::after { content: ''; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 90, 31, .12), transparent 70%); pointer-events: none; }
+.about__head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.about__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--action-soft); flex: none; }
+.about__icon svg { width: 22px; height: 22px; fill: var(--action); }
+.about h2 { margin: 0; font-size: 21px; }
+.about__by { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.about__text { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink); white-space: pre-line; max-width: 75ch; }
+
+/* ficha técnica + itens de série */
+.spec-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; align-items: start; }
+.spec-grid .spec { margin-top: 0; }
+.features__sub { margin: -4px 0 14px; color: var(--muted); font-size: 14px; }
+.features__group + .features__group { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.features__group h3 { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.features__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 14px; }
+.features__list li { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 1.35; }
+.features__list svg { width: 18px; height: 18px; flex: none; margin-top: 1px; fill: none; stroke: #067647; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; background: var(--ok-bg); border-radius: 50%; padding: 2px; }
+.features__note { margin: 16px 0 0; }
+@media (max-width: 860px) {
+  .spec-grid { grid-template-columns: 1fr; }
+  .about { padding: 20px; }
+  .about__text { font-size: 17px; }
+}

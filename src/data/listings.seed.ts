@@ -57,94 +57,94 @@ export const SEED_LISTINGS: Listing[] = [
   makeSeed({
     id: 'seed-onix-premier', versionId: 'chevrolet-onix-1.0t-premier-at', year: 2023, km: 28500, price: 92900,
     color: 'Branco', city: 'São Paulo', state: 'SP', daysAgo: 1,
-    description: 'Único dono, revisões na concessionária, manual e chave reserva.',
+    description: 'Único dono, sempre revisado na concessionária, com manual e chave reserva. Pneus trocados há 5 mil km e para-brisa original. Nunca bateu: aceito vistoria cautelar.',
   }),
   makeSeed({
     id: 'seed-hb20-comfort', versionId: 'hyundai-hb20-1.0-comfort-mt', year: 2022, km: 41200, price: 67900,
     color: 'Prata', city: 'Campinas', state: 'SP', daysAgo: 2,
-    description: 'Carro de garagem, pneus novos.',
+    description: 'Carro de garagem, usado só no fim de semana. Pneus novos, bateria trocada este ano e revisão dos 40 mil feita. IPVA 2026 pago.',
     specOverride: { powerCv: 90 }, // potência declarada acima da ficha -> divergência
   }),
   makeSeed({
     id: 'seed-polo-mpi', versionId: 'vw-polo-1.0-mpi-mt', year: 2021, km: 55800, price: 63500,
     color: 'Cinza', city: 'Curitiba', state: 'PR', daysAgo: 3,
-    description: 'Econômico, ótimo pra cidade.',
+    description: 'Econômico e ótimo pra cidade. Correia dentada trocada aos 50 mil km, com nota. Pequeno risco no para-choque traseiro, nada estrutural.',
     specOverride: { transmission: 'automatico', gears: 6 }, // essa versão é manual -> divergência
   }),
   makeSeed({
     id: 'seed-corolla-xei', versionId: 'toyota-corolla-2.0-xei-cvt', year: 2022, km: 33000, price: 139900,
     color: 'Preto', city: 'Belo Horizonte', state: 'MG', daysAgo: 4,
-    description: 'Blindagem nível III-A, laudo cautelar aprovado.',
+    description: 'Blindagem nível III-A com certificado do Exército e laudo cautelar aprovado. Revisões na rede Toyota, interior impecável, sem cheiro de cigarro.',
   }),
   makeSeed({
     id: 'seed-argo-drive', versionId: 'fiat-argo-1.0-drive-mt', year: 2023, km: 18900, price: 71900,
     color: 'Vermelho', city: 'Porto Alegre', state: 'RS', daysAgo: 5,
-    description: 'Ainda na garantia de fábrica.',
+    description: 'Ainda na garantia de fábrica até 2026. Único dono, todas as revisões no plano da concessionária. Aceito troca por carro de menor valor.',
   }),
   makeSeed({
     id: 'seed-renegade', versionId: 'jeep-renegade-1.3t-longitude-at', year: 2023, km: 24700, price: 128900,
     color: 'Azul', city: 'Rio de Janeiro', state: 'RJ', daysAgo: 6,
-    description: 'Teto solar, pacote de tecnologia.',
+    description: 'Teto solar e pacote de tecnologia. Revisões em dia na rede, pneus com 70% de vida. Ideal para viagem: porta-malas grande e rack de teto.',
   }),
   makeSeed({
     id: 'seed-kwid-zen', versionId: 'renault-kwid-1.0-zen-mt', year: 2022, km: 37400, price: 52900,
     color: 'Laranja', city: 'Guarulhos', state: 'SP', daysAgo: 1,
-    description: 'Muito econômico, ideal para aplicativo.',
+    description: 'Muito econômico, faz 14 km/l na cidade. Ideal para trabalhar com aplicativo. Revisão recente com troca de óleo, filtros e pastilhas.',
   }),
   makeSeed({
     id: 'seed-kwid-bh', versionId: 'renault-kwid-1.0-zen-mt', year: 2021, km: 52100, price: 47500,
     color: 'Branco', city: 'Belo Horizonte', state: 'MG', daysAgo: 7,
-    description: 'Revisado, IPVA pago.',
+    description: 'Revisado e com IPVA pago. Usado só na cidade, sempre em garagem. Manual do proprietário, chave reserva e nota fiscal da compra.',
   }),
   makeSeed({
     id: 'seed-duster', versionId: 'renault-duster-1.6-cvt', year: 2022, km: 44800, price: 94900,
     color: 'Cinza', city: 'São Paulo', state: 'SP', daysAgo: 2,
-    description: 'Multimídia com espelhamento, câmera de ré.',
+    description: 'Multimídia com espelhamento e câmera de ré. Câmbio CVT revisado com troca de fluido. Excelente para estrada de terra e sítio.',
   }),
   makeSeed({
     id: 'seed-mobi', versionId: 'fiat-mobi-1.0-like-mt', year: 2023, km: 15200, price: 56900,
     color: 'Branco', city: 'Salvador', state: 'BA', daysAgo: 3,
-    description: 'Único dono, ainda na garantia.',
+    description: 'Único dono, ainda na garantia. Fácil de estacionar e barato de manter. Acompanha tapetes e película nos vidros.',
   }),
   makeSeed({
     id: 'seed-tcross', versionId: 'vw-tcross-1.0-tsi-at', year: 2023, km: 21900, price: 124900,
     color: 'Azul', city: 'Campinas', state: 'SP', daysAgo: 4,
-    description: 'Pacote de segurança, ACC.',
+    description: 'Pacote de segurança completo. Sem detalhes de lataria, pneus novos, revisões na rede VW. Garantia de fábrica até 2026.',
   }),
   makeSeed({
     id: 'seed-toro', versionId: 'fiat-toro-2.0-diesel-at', year: 2022, km: 68300, price: 149900,
     color: 'Preto', city: 'Goiânia', state: 'GO', daysAgo: 5,
-    description: 'Capota marítima, protetor de caçamba.',
+    description: 'Diesel 4x4 com capota marítima e protetor de caçamba. Revisões em dia, ótimo para trabalho e viagem. Engate de reboque instalado.',
     specOverride: { powerCv: 190 },
   }),
   makeSeed({
     id: 'seed-onix-lt', versionId: 'chevrolet-onix-1.0-lt-mt', year: 2021, km: 49800, price: 64900,
     color: 'Prata', city: 'Recife', state: 'PE', daysAgo: 6,
-    description: 'Bem conservado, manual e chave reserva.',
+    description: 'Bem conservado, com manual e chave reserva. Pneus Pirelli novos e alinhamento recente. Documento em dia, pronto para transferir.',
   }),
   makeSeed({
     id: 'seed-hb20-platinum', versionId: 'hyundai-hb20-1.0t-platinum-at', year: 2023, km: 19800, price: 99900,
     color: 'Vermelho', city: 'Florianópolis', state: 'SC', daysAgo: 8,
-    description: 'Teto bicolor, faróis full LED.',
+    description: 'Teto bicolor e faróis full LED. Revisões na rede Hyundai, ainda na garantia de 5 anos. Película e tapetes de borracha inclusos.',
   }),
   makeSeed({
     id: 'seed-fusca', versionId: 'vw-fusca-1.6-93', year: 1995, km: 98000, price: 38900,
     color: 'Azul', city: 'Sorocaba', state: 'SP', daysAgo: 2,
-    description: 'Fusca Itamar original, ótimo para projeto ou coleção.',
+    description: 'Fusca Itamar original, motor 1.6 a gasolina revisado. Lataria sem ferrugem estrutural, pintura antiga com detalhes. Ótimo para projeto, restauração ou coleção.',
   }),
   makeSeed({
     id: 'seed-corsa-wind', versionId: 'chevrolet-corsa-1.0-wind', year: 2000, km: 187000, price: 12900,
     color: 'Verde', city: 'Londrina', state: 'PR', daysAgo: 3,
-    description: 'Carro de entrada, mecânica simples, documentação em dia.',
+    description: 'Carro de entrada com mecânica simples e peças baratas. Documentação em dia e sem multas. Funilaria com marcas de uso; motor sem fumaça.',
   }),
   makeSeed({
     id: 'seed-uno-mille', versionId: 'fiat-uno-mille-fire', year: 2008, km: 154000, price: 18900,
     color: 'Branco', city: 'Ribeirão Preto', state: 'SP', daysAgo: 4,
-    description: 'Econômico, pneus meia-vida.',
+    description: 'Econômico, pneus meia-vida e embreagem trocada recentemente. Bom para primeiro carro ou trabalho. Já fica isento de IPVA no ano que vem.',
   }),
   makeSeed({
     id: 'seed-civic-lxs', versionId: 'honda-civic-1.8-lxs-at', year: 2010, km: 142000, price: 45900,
     color: 'Prata', city: 'Niterói', state: 'RJ', daysAgo: 5,
-    description: 'Automático, bancos em couro, revisões em dia.',
+    description: 'Automático, revisões em dia e interior bem conservado. Suspensão revisada com amortecedores novos. Não paga mais IPVA no RJ.',
   }),
 ];

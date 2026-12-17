@@ -27,6 +27,8 @@ export interface CatalogVersion {
   yearFrom: number;
   yearTo: number;
   spec: TechSpec;
+  /** ids de itens de série (ver src/data/features.ts) */
+  features?: string[];
 }
 
 // ---------- Conferência da ficha técnica ----------
